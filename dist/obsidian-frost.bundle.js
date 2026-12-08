@@ -1,6 +1,6 @@
 /**
  * Antigravity Obsidian Frost (黑曜微霜) — All-in-One Self-Injecting Bundle v1.0.0
- * Repository: https://github.com/<your-username>/antigravity-obsidian-frost
+ * Repository: https://github.com/kric0111/antigravity-obsidian-frost
  * License: MIT
  *
  * Tip: You can also paste this entire file into Electron DevTools Console
