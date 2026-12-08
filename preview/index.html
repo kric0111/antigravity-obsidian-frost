@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-obsidian-frost="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian Frost (黑曜微霜) · Antigravity Winter Skin Live Demo</title>
+  <link rel="stylesheet" href="../src/obsidian-frost.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: #000000;
+      color: #e6e8ec;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Demo Top Banner */
+    .demo-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: #090a0c;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 12px;
+    }
+    .demo-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      margin-right: 8px;
+    }
+    .demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .demo-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #eceef2;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .demo-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .demo-btn.primary {
+      background: #f4f6fa;
+      color: #050507;
+      border-color: transparent;
+      font-weight: 500;
+    }
+    .demo-btn.primary:hover { background: #ffffff; }
+
+    /* Simulated Window Header */
+    .ag-titlebar {
+      height: 36px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12px;
+      color: #8e9197;
+      user-select: none;
+    }
+    .ag-titlebar-left, .ag-titlebar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Main Split Grid */
+    .ag-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      min-height: calc(100vh - 82px);
+    }
+    @media (max-width: 768px) {
+      .ag-workspace { grid-template-columns: 1fr; }
+      .ag-sidebar { display: none !important; }
+    }
+
+    /* Left Sidebar */
+    .ag-sidebar {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      user-select: none;
+    }
+    .ag-side-top { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 10; }
+    .ag-icon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 6px;
+      font-size: 12px;
+      color: #8e9197;
+    }
+    .ag-pill-btn {
+      width: 100%;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #eceef2;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .ag-nav-group { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+    .ag-section-label {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      color: #63666e;
+      display: flex;
+      justify-content: space-between;
+    }
+    .ag-nav-item {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #9ca0a8;
+      cursor: pointer;
+    }
+    .ag-nav-item.is-active { color: #f0f2f6; font-weight: 500; }
+    .ag-nav-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      position: relative;
+      z-index: 5;
+    }
+    .ag-nav-time {
+      font-size: 11.5px;
+      color: #666972;
+      margin-left: 8px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 5;
+    }
+    .ag-side-bottom { position: relative; z-index: 10; padding-top: 20px; }
+
+    /* Right Chat Pane */
+    .ag-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 28px 26px;
+      min-width: 0;
+    }
+    .ag-chat-col {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .ag-chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12.5px;
+    }
+    .ag-prose {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: #cfd2d8;
+    }
+    .ag-prose p { margin: 0 0 12px; }
+    .ag-code-card {
+      margin-top: 16px;
+      padding: 14px 16px;
+    }
+    .ag-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11.5px;
+      color: #8a8e96;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      position: relative;
+      z-index: 5;
+    }
+    .ag-code-card pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #a4a8b2;
+      overflow-x: auto;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Bottom Composer Stage */
+    .ag-composer-stage {
+      max-width: 680px;
+      width: 100%;
+      margin: 44px auto 0;
+      position: relative;
+    }
+    .ag-msg-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 8px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: #84878e;
+      position: relative;
+      z-index: 5;
+      user-select: none;
+    }
+    .ag-composer-box {
+      padding: 14px 16px 12px;
+    }
+    .ag-composer-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      color: #eceef2;
+      font-size: 14px;
+      line-height: 1.5;
+      font-family: inherit;
+      position: relative;
+      z-index: 5;
+    }
+    .ag-composer-input::placeholder { color: #8b8e95; }
+    .ag-composer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      position: relative;
+      z-index: 5;
+      font-size: 13px;
+    }
+    .ag-tool-group { display: flex; align-items: center; gap: 12px; }
+    .ag-ghost-btn {
+      background: transparent;
+      border: none;
+      color: #c5c8ce;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+    }
+    .ag-ghost-btn:hover { background: rgba(255, 255, 255, 0.05); color: #ffffff; }
+    .ag-send-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: #ffffff;
+      color: #000000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.2);
+      transition: transform 0.15s ease;
+    }
+    .ag-send-circle:hover { transform: scale(1.06); }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Demo Top Banner -->
+  <div class="demo-banner">
+    <div>
+      <span class="demo-badge">Obsidian Frost v1.0</span>
+      <span style="color:#9ca0a8;">实时加载 <code>src/obsidian-frost.css</code> + <code>src/obsidian-frost.js</code> 引擎</span>
+    </div>
+    <div class="demo-actions">
+      <button type="button" class="demo-btn" id="btnAddCode">+ 模拟对话新生成代码块</button>
+      <button type="button" class="demo-btn" onclick="window.ObsidianFrost.toggleHUD()">⚙ 调节参数 (Alt+Shift+F)</button>
+      <button type="button" class="demo-btn primary" onclick="window.ObsidianFrost.replay()">❄ 重播结霜与积雪</button>
+    </div>
+  </div>
+
+  <!-- Window Titlebar -->
+  <header class="ag-titlebar">
+    <div class="ag-titlebar-left">
+      <strong style="color:#e6e8ec;font-weight:500;">Antigravity</strong>
+      <span>Workspace</span>
+      <span>View</span>
+      <span>Window</span>
+    </div>
+    <div class="ag-titlebar-right">
+      <span>antigravity-obsidian-frost</span>
+      <span>—</span>
+      <span>□</span>
+      <span>×</span>
+    </div>
+  </header>
+
+  <!-- Main Client Layout -->
+  <div class="ag-workspace">
+
+    <!-- Left Project Sidebar -->
+    <aside class="ag-sidebar" data-of-sidebar>
+      <div class="ag-side-top">
+        <div class="ag-icon-row">
+          <div style="display:flex;gap:14px;align-items:center;">
+            <strong style="color:#fff;font-size:14px;">A</strong>
+            <span>◫</span>
+            <span>←</span>
+            <span style="opacity:0.4;">→</span>
+          </div>
+          <span>⌕</span>
+        </div>
+
+        <button type="button" class="ag-pill-btn" data-of-pill-btn>
+          <span>+ &nbsp;New Conversation</span>
+          <span style="font-size:11px;color:#686b73;font-family:monospace;">Ctrl+N</span>
+        </button>
+
+        <div class="ag-nav-group">
+          <div class="ag-nav-item" data-of-nav-item>
+            <span class="ag-nav-title">◎ &nbsp;Automations</span>
+          </div>
+          <div class="ag-nav-item" data-of-nav-item>
+            <span class="ag-nav-title">⊞ &nbsp;Plugins</span>
+          </div>
+        </div>
+
+        <div class="ag-nav-group" data-of-nav-list>
+          <div class="ag-section-label">
+            <span>Workspace · obsidian-frost</span>
+            <span>⌄</span>
+          </div>
+          <div class="ag-nav-item is-active" data-of-nav-item data-of-active="true">
+            <span class="ag-nav-title">Obsidian Frost Winter Skin</span>
+            <span class="ag-nav-time">now</span>
+          </div>
+          <div class="ag-nav-item" data-of-nav-item>
+            <span class="ag-nav-title">Gossamer Frost Stipple Engine</span>
+            <span class="ag-nav-time">12m</span>
+          </div>
+          <div class="ag-nav-item" data-of-nav-item>
+            <span class="ag-nav-title">Code Block Snowdrift Observer</span>
+            <span class="ag-nav-time">2h</span>
+          </div>
+          <div class="ag-nav-item" data-of-nav-item>
+            <span class="ag-nav-title">GitHub Release &amp; Patcher CLI</span>
+            <span class="ag-nav-time">1d</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ag-side-bottom">
+        <div class="ag-pill-btn" data-of-pill-btn>
+          <span>⚙ &nbsp;Settings</span>
+          <span style="font-size:11px;color:#6f737c;">Seasonal · On</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Conversation & Frosted Composer -->
+    <main class="ag-main">
+      <div class="ag-chat-col" id="chatStream">
+        <div class="ag-chat-header">
+          <span style="font-weight:500;color:#eceef2;">Obsidian Frost Winter Skin</span>
+          <span style="color:#686b72;">Worked for 16s ›</span>
+        </div>
+
+        <div class="ag-prose">
+          <p>
+            欢迎体验 <strong style="color:#fff;font-weight:500;">Obsidian Frost（黑曜微霜）</strong> 完整版！你可以点击左侧栏切换不同对话观察胶囊动态结霜，也可以点击顶部 <strong style="color:#fff;font-weight:500;">「+ 模拟对话新生成代码块」</strong> 测试对话过程中新代码块自动堆雪与结霜的效果：
+          </p>
+        </div>
+
+        <!-- Code Block (automatically enhanced with top snowdrift + corner gossamer frost) -->
+        <div class="ag-code-card" data-of-codeblock>
+          <div class="ag-code-head">
+            <span>&lt;/&gt; Quick Install</span>
+            <span>bash</span>
+          </div>
+          <pre><code>git clone https://github.com/&lt;your-username&gt;/antigravity-obsidian-frost.git
+cd antigravity-obsidian-frost
+npm run install-theme</code></pre>
+        </div>
+      </div>
+
+      <!-- Bottom Composer Stage -->
+      <div class="ag-composer-stage">
+        <div class="ag-msg-actions">
+          <span>❐</span>
+          <span>⑂</span>
+          <span>👍</span>
+          <span>👎</span>
+          <span>just now</span>
+        </div>
+
+        <div class="ag-composer-box" data-of-composer>
+          <textarea
+            rows="1"
+            class="ag-composer-input"
+            placeholder="Ask anything, @ to mention, / for actions"
+          ></textarea>
+
+          <div class="ag-composer-toolbar">
+            <div class="ag-tool-group">
+              <button type="button" class="ag-ghost-btn" style="font-size:17px;">+</button>
+              <button type="button" class="ag-ghost-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <defs>
+                    <linearGradient id="gStar" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#4facfe"/>
+                      <stop offset="38%" stop-color="#43e97b"/>
+                      <stop offset="70%" stop-color="#f9d423"/>
+                      <stop offset="100%" stop-color="#ff5858"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 1C12.7 7.2 16.8 11.3 23 12C16.8 12.7 12.7 16.8 12 23C11.3 16.8 7.2 12.7 1 12C7.2 11.3 11.3 7.2 12 1Z" fill="url(#gStar)"/>
+                </svg>
+                <span style="color:#e6e8ec;font-weight:500;">Gemini 4 Carbon</span>
+                <span style="color:#8a8d94;">High ⌄</span>
+              </button>
+            </div>
+
+            <div class="ag-tool-group">
+              <button type="button" class="ag-ghost-btn">
+                <span>◉ Request Review ⌄</span>
+              </button>
+              <button type="button" class="ag-send-circle" title="Send">↑</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../src/obsidian-frost.js"></script>
+  <script>
+    let snippetIdx = 1;
+    document.getElementById('btnAddCode').addEventListener('click', () => {
+      const chat = document.getElementById('chatStream');
+      const block = document.createElement('div');
+      block.className = 'ag-code-card';
+      block.setAttribute('data-of-codeblock', 'true');
+      block.innerHTML = `
+        <div class="ag-code-head">
+          <span>&lt;/&gt; dynamic-stream-${snippetIdx++}.ts</span>
+          <span>Auto-Frosted via MutationObserver</span>
+        </div>
+        <pre><code>// Newly streamed code blocks automatically accumulate top snowdrifts & corner frost
+window.ObsidianFrost.setConfig({ frostIntensity: 1.05, codeBlockFrost: true });</code></pre>
+      `;
+      chat.appendChild(block);
+      block.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>

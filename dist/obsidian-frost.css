@@ -1,0 +1,221 @@
+/**
+ * Antigravity Obsidian Frost (黑曜微霜) — Core Stylesheet v2.0.0
+ *
+ * Non-Invasive Single-Overlay Architecture:
+ * - Zero overrides on Antigravity's React DOM layout (`position`, `overflow`, `display`),
+ *   keeping 100% of native clicks, scrolling, selection, and modals responsive.
+ * - Styles the single fixed pointer-events:none viewport stage canvas and the
+ *   Sidebar-Docked Frost Studio Control Button & Popover (Alt + Shift + W).
+ */
+
+html[data-obsidian-frost="on"] ::selection {
+  background: rgba(215, 232, 255, 0.22);
+  color: #ffffff;
+}
+
+html[data-obsidian-frost="on"] ::-webkit-scrollbar-thumb {
+  background: rgba(235, 243, 255, 0.14);
+  border-radius: 999px;
+}
+
+html[data-obsidian-frost="on"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(235, 243, 255, 0.26);
+}
+
+/* Single Full-Viewport Non-Invasive Stage Canvas */
+.of-stage-canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  z-index: 9990 !important;
+  display: block !important;
+  background: transparent !important;
+}
+
+.of-is-hidden {
+  display: none !important;
+}
+
+/* Sidebar-Docked Quick Trigger Pill ("❄ 微霜") */
+.of-hud-trigger {
+  position: fixed !important;
+  left: 148px;
+  bottom: 10px !important;
+  z-index: 9998 !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 10px !important;
+  background: rgba(20, 22, 26, 0.92) !important;
+  color: #dfe3ec !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 0 0 2px #060708, 0 6px 18px rgba(0, 0, 0, 0.8) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  opacity: 0.82 !important;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.15s ease !important;
+  user-select: none !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+.of-hud-trigger:hover {
+  opacity: 1 !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  transform: translateY(-1px) !important;
+}
+
+.of-hud-trigger.is-fallback-corner {
+  left: auto !important;
+  right: 14px !important;
+  bottom: 14px !important;
+}
+
+/* Multi-Zone Frost Studio Popover */
+.of-hud-panel {
+  position: fixed !important;
+  left: 12px;
+  bottom: 46px !important;
+  z-index: 9999 !important;
+  width: 294px !important;
+  padding: 14px 15px !important;
+  border-radius: 18px !important;
+  background: rgba(16, 17, 20, 0.96) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    0 0 0 3px #060708,
+    0 0 0 4px rgba(255, 255, 255, 0.06),
+    0 24px 64px rgba(0, 0, 0, 0.96) !important;
+  color: #e6e8ec !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif !important;
+  font-size: 12px !important;
+  display: none !important;
+  box-sizing: border-box !important;
+}
+
+.of-hud-panel.is-fallback-corner {
+  left: auto !important;
+  right: 16px !important;
+  bottom: 50px !important;
+}
+
+.of-hud-panel.is-open {
+  display: block !important;
+}
+
+.of-hud-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding-bottom: 9px !important;
+  margin-bottom: 9px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+.of-hud-title {
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  color: #f3f5f8 !important;
+}
+
+.of-hud-kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 10.5px !important;
+  color: #828690 !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.of-hud-section {
+  padding-bottom: 8px !important;
+  margin-bottom: 8px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+.of-hud-section-label {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #cfd3dc !important;
+  margin-bottom: 6px !important;
+  letter-spacing: 0.01em !important;
+}
+
+.of-hud-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin-bottom: 7px !important;
+  color: #9ea2ab !important;
+  cursor: pointer !important;
+}
+
+.of-hud-row:last-child {
+  margin-bottom: 0 !important;
+}
+
+.of-hud-row input[type="range"] {
+  width: 118px !important;
+  accent-color: #ffffff !important;
+  cursor: pointer !important;
+}
+
+.of-hud-row input[type="checkbox"] {
+  accent-color: #ffffff !important;
+  width: 14px !important;
+  height: 14px !important;
+  cursor: pointer !important;
+}
+
+.of-hud-select {
+  background: #0b0c0f !important;
+  color: #e6e8ec !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 8px !important;
+  padding: 3px 7px !important;
+  font-size: 11.5px !important;
+  outline: none !important;
+  cursor: pointer !important;
+}
+
+.of-hud-actions {
+  display: flex !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+  padding-top: 9px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.of-hud-btn {
+  flex: 1 !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #eceef2 !important;
+}
+
+.of-hud-btn.is-primary {
+  background: #f4f6fa !important;
+  color: #050507 !important;
+  border-color: transparent !important;
+}
+
+.of-hud-btn:hover {
+  opacity: 0.9 !important;
+}

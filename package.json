@@ -1,0 +1,29 @@
+{
+  "name": "antigravity-obsidian-frost",
+  "version": "2.0.0",
+  "description": "Obsidian Frost (黑曜微霜) — A pure-black winter seasonal skin for Google Antigravity featuring organic snowdrifts, gossamer frost feathers, and powdery ice-stipple across the composer, sidebar, and code blocks.",
+  "type": "module",
+  "main": "dist/obsidian-frost.bundle.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "install-theme": "node scripts/build.mjs && node scripts/patcher.mjs install",
+    "restore-theme": "node scripts/patcher.mjs restore",
+    "status": "node scripts/patcher.mjs status"
+  },
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "antigravity-theme",
+    "antigravity-skin",
+    "winter-theme",
+    "obsidian",
+    "frost",
+    "dark-theme",
+    "electron-theme"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
