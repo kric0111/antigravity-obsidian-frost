@@ -1,61 +1,51 @@
-# ❄️ Antigravity Obsidian Frost · 黑曜微霜
+# ❄️ Antigravity Obsidian Frost · 黑曜微霜 v2.0
 
-> A pure-black (`#000000`) luxury winter skin for **Google Antigravity**, inspired by the client's winter *Seasonal Touches* composer — extending organic top snowdrifts, gossamer pine-needle frost filaments, and powdery ice-stipple dust across the **composer, left project sidebar, and conversation code blocks**.
+> A pure-black (`#000000`) luxury winter skin for **Google Antigravity 2.x**, inspired by the client's winter *Seasonal Touches* composer — extending organic top snowdrifts, window-eaves frost, gossamer pine-needle filaments, powdery ice-stipple dust, and depth-of-field snowfall across the **top titlebar, left project sidebar, main conversation area, user bubbles, and code blocks**.
 >
-> 灵感源自 Google Antigravity 冬季限定的 *Seasonal Touches* 下雪微霜输入框，将「纯黑曜石基底 + 顶部自然薄积雪 + 细密冰沙粉尘 + 发丝级松针羽霜」克制地延展至**全客户端（输入框、左侧项目栏、以及对话代码块）**。
+> 灵感源自 Google Antigravity 冬季限定的 *Seasonal Touches* 下雪微霜输入框，以**纯黑曜石基底 + 无侵入单层穿透画布**架构，将「顶部薄积雪 + 窗檐垂霜 + 细密冰沙粉尘 + 发丝级松针羽霜 + 景深落雪」延展至**全客户端四大区域**，并内置侧栏快捷分区调节面板。
 
-![License: MIT](https://img.shields.io/badge/License-MIT-white.svg)
-![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-9bc9ff.svg)
+![Version](https://img.shields.io/badge/Version-2.0.0-white.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-9bc9ff.svg)
+![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-121315.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-121315.svg)
 
 ---
 
-## ✨ 核心视觉设计 · Design Highlights
+## ✨ 四大区域视觉设计 · 4 Cohesive Winter Zones
 
-1. **纯黑曜石双层胶囊（Pure `#000000` + Double-Bezel Capsule）**
-   摒弃发浑的蓝灰底色，采用 `#000000` 纯黑背景搭配 `#070809` 外暗槽与 `#121315` 内胶囊框，保持极简黑白高级感与长时间阅读舒适度。
-2. **四层无硬边物理微霜（4-Layer Organic Winter Materiality）**
-   * **框外落雪 + 框顶薄积雪层（Undulating Snowdrift Cap）**：雪点在纯黑背景中缓落，在胶囊框顶部堆积出双层自然起伏的银白薄雪带；
-   * **柔雾底晕（Airy Frost Mist）**：无边界感的高斯冷雾打底；
-   * **细密冰沙粉尘（Powdery Stipple Dust）**：近两千颗 `0.3px–1.1px` 半透明霜尘按边角不对称向内消散，留出纯净的中心输入与代码阅读区；
-   * **发丝级松针羽霜（Gossamer Fern Filaments）**：`6%–22%` 极低透明度的 `58°` 分叉绒毛冰丝融于霜尘之中，鼠标靠近对话框边缘时会随“指尖微温”局部消融、移开后重新结晶。
-3. **全客户端联动（Full-Client Cohesion）**
-   * **左侧项目栏（Project Sidebar）**：左上/左下与右侧分割缝同步晕染冰沙绒霜；切换选中任意项目/对话时，新选中的胶囊框会**实时从边角蔓延结霜**；
-   * **对话代码块（Conversation Code Blocks）**：通过 `MutationObserver` 自动识别历史与流式新生成的代码块（`<pre>`），为其赋予克制的顶部微型积雪与边角绒霜。
-4. **静止零重绘功耗优化（0% Idle Frost Redraw）**
-   所有静态绒霜与积雪在约 `3.6s` 蔓延结晶完成后自动休眠锁定高分位图（**0% 空闲重绘开销**），仅在光标悬停微融、窗口缩放或手动重播时唤醒；不可见区域由 `IntersectionObserver` 自动暂停，窗口最小化/失焦时全局休眠。
+1. **最顶部窗口标题栏（Top Window Titlebar）**
+   * 窗檐垂落松针羽霜与细密冰沙粉尘，菜单文字区自动减淡避让保证极高可读性，顶栏底边带有极细霜尘分割线。
+2. **左侧项目栏（Left Project Sidebar · 支持独立调节）**
+   * 侧栏顶部垂落檐霜 + 右侧分割缝冰沙绒霜 + 侧栏独立慢速落雪；
+   * `+ New Conversation` 与当前激活对话胶囊自动附着微型薄积雪与边角绒霜；
+   * 侧栏底部 `⚙ Settings` 旁内嵌 **`❄ 微霜调节`** 胶囊按钮，可独立拖动 **「侧栏檐霜与边缝霜」** 和 **「侧栏落雪密度」**。
+3. **对话主区域（Main Conversation Area）**
+   * 左右宽屏纯黑留白区自然蔓延窗框边缘绒霜，绝不遮挡正文阅读；
+   * 从顶栏贯通飘落的**景深落雪**，支持三种模式自由切换：**景深微雪（两侧清晰 + 正文区自动减淡）** / **仅两侧留白飘雪** / **全局均匀飘雪**。
+4. **对话胶囊家族（Code Blocks · User Bubbles · Composer）**
+   * 自动识别对话流中的代码框（`<pre>`）、用户消息气泡与底部输入框，为其附着克制的顶部起伏薄积雪与边角冰沙绒霜。
 
 ---
 
-## 🚀 快速开始 · Quick Start
+## 🛡️ 工程亮点 · Architecture & Performance
 
-### 方式一：直接在浏览器预览交互演示（无需安装）
-克隆仓库后，直接用浏览器打开 `preview/index.html`（也可一键部署到 **GitHub Pages** 作为在线展示页）：
+* **零侵入单画布架构（Zero React DOM Mutation）**：不向客户端内部 React 组件插入子节点、不覆盖原版 `position`/`overflow` 布局，100% 保证所有点击、滚动、选字与弹窗丝滑响应。
+* **0% 空闲重绘开销**：所有静态绒霜与积雪在 ~3.5 秒生长结晶完成后锁定为离屏高清位图，窗口隐藏/最小化时全局休眠。
+* **纯原生零依赖 ASAR 安装器**：内置纯 Node.js 二进制 ASAR 补丁引擎（不依赖 `npx` 或任何第三方 npm 包，离线 `< 50ms` 完成），自动保存原版 `.bak` 备份并在客户端官方更新后智能刷新备份，支持一键字节级无损回退。
 
+---
+
+## 🚀 一键安装与一键回退 · Quick Install & Rollback
+
+### Windows 傻瓜式双击安装（推荐）
+1. **先完全关闭 Antigravity 客户端**（检查右下角托盘确保已退出）；
+2. 双击根目录下的 **`install.bat`**，看到 `❄ 安装完成` 后重新打开 Antigravity 即可；
+3. **一键无损回退**：关掉客户端，双击 **`restore.bat`** 即可 100% 字节级恢复官方原版；
+4. **随时查看状态**：双击 **`status.bat`**。
+
+### macOS / Linux / 命令行方式
 ```bash
-git clone https://github.com/<your-username>/antigravity-obsidian-frost.git
-cd antigravity-obsidian-frost
-```
-
-### 方式二：DevTools 控制台零修改实时体验（安全免打补丁）
-仓库已预构建好 [`dist/obsidian-frost.bundle.js`](./dist/obsidian-frost.bundle.js)。如果你修改了 `src/` 源码，可重新打包（任选其一）：
-
-```bash
-# Node.js 环境
-npm run build
-
-# Windows 原生 PowerShell（无需安装 Node.js）
-powershell -ExecutionPolicy Bypass -File scripts/build.ps1
-```
-
-打开客户端的开发者工具（DevTools Console），将 [`dist/obsidian-frost.bundle.js`](./dist/obsidian-frost.bundle.js) 的内容粘贴回车，即可在不改动任何本地客户端文件的前提下立刻加载整套皮肤。
-
-### 方式三：一键注入客户端 & 一键无损还原
-* **Windows 最简方式**：先完全关闭 Antigravity 客户端，然后直接双击仓库根目录下的 **`install.bat`** 即可自动备份并安装；想还原时双击 **`restore.bat`**。
-* **命令行方式**（安装器会自动在修改前创建 `.obsidian-frost.bak` 原始备份，客户端更新后重新运行一次即可）：
-
-```bash
-# 构建并安装主题（自动备份原始文件）
+# 构建并安装主题（自动备份原始 app.asar）
 npm run install-theme
 
 # 查看当前安装状态
@@ -65,7 +55,7 @@ npm run status
 npm run restore-theme
 ```
 
-> 如果你的 Antigravity 安装在自定义路径，可手动指定 `resources` 目录：
+> 若客户端安装在自定义目录，可手动指定路径：
 > ```bash
 > node scripts/patcher.mjs install --resources-dir "D:/Apps/Antigravity/resources"
 > node scripts/patcher.mjs restore --resources-dir "D:/Apps/Antigravity/resources"
@@ -73,28 +63,15 @@ npm run restore-theme
 
 ---
 
-## ⌨️ 快捷键与实时调参面板 · Live Customization HUD
+## ⌨️ 客户端内实时调参 · Live Customization Panel
 
-加载皮肤后，随时按下快捷键 **`Alt + Shift + F`**（或点击右下角半透明 `❄` 按钮）即可呼出微霜控制面板，所有配置自动持久化保存：
+装好打开 Antigravity 后，点击左侧栏底部 **`❄ 微霜调节`** 按钮，或随时按下快捷键 **`Alt + Shift + W`**，即可实时调节并自动保存：
 
-* **启用黑曜微霜皮肤**：一键开关对比原版与皮肤效果
-* **冰沙绒霜浓度**：`40% – 160%` 实时无级调节
-* **顶部积雪与落雪**：`0% – 150%` 实时调节积雪厚度与雪花密度
-* **对话代码块结霜**：独立开关对话流中的代码块积雪/微霜效果
-* **左侧项目栏联动**：独立开关左侧栏微霜与落雪效果
-* **❄ 重播结霜蔓延**：随时重播全界面从边角生长结霜的动画
-
-也可通过全局 JS API 控制：
-
-```js
-window.ObsidianFrost.replay();
-window.ObsidianFrost.setConfig({
-  frostIntensity: 1.1,
-  snowIntensity: 0.9,
-  codeBlockFrost: true,
-  sidebarFrost: true,
-});
-```
+* **启用黑曜微霜总开关**（无需卸载即可随时对比原版）
+* **左侧项目栏独立滑块**：`侧栏檐霜与边缝霜 (0%–160%)`、`侧栏落雪密度 (0%–160%)`
+* **顶栏 & 主区域滑块**：`顶栏窗檐垂霜`、`主区域两侧边缘霜`、`主区域落雪密度`、`主区落雪范围（景深/仅两侧/全局）`
+* **局部开关**：`代码块与用户气泡积雪`、`输入框积雪与微霜`
+* **❄ 重播结霜**：随时重播全界面从边角蔓延结霜的动画
 
 ---
 
@@ -102,18 +79,21 @@ window.ObsidianFrost.setConfig({
 
 ```text
 antigravity-obsidian-frost/
+├── install.bat                   # Windows 双击一键安装 / 更新
+├── restore.bat                   # Windows 双击一键无损回退
+├── status.bat                    # Windows 双击查看安装状态
 ├── src/
-│   ├── obsidian-frost.css        # 纯黑双层胶囊、色彩变量与 HUD 面板样式
-│   └── obsidian-frost.js         # 三层绒霜/积雪引擎、DOM 自动监听与零重绘优化
+│   ├── obsidian-frost.css        # 单画布穿透层与侧栏调节面板样式
+│   └── obsidian-frost.js         # 四区域离屏缓存绒霜/积雪引擎
 ├── dist/
-│   ├── obsidian-frost.css        # 构建产物：独立样式表
-│   └── obsidian-frost.bundle.js  # 构建产物：CSS+JS 单文件自注入包
+│   ├── obsidian-frost.css        # 预构建独立样式表
+│   └── obsidian-frost.bundle.js  # 预构建自注入单文件包
 ├── preview/
-│   └── index.html                # 本地 & GitHub Pages 全客户端交互演示页
+│   └── index.html                # 零依赖本地 & GitHub Pages 演示页
 ├── scripts/
 │   ├── build.mjs                 # 零依赖 Node.js 打包脚本
-│   ├── build.ps1                 # 零依赖 Windows PowerShell 打包脚本（免装 Node）
-│   └── patcher.mjs               # 跨平台安全备份安装与一键还原工具
+│   ├── build.ps1                 # 零依赖 PowerShell 打包脚本
+│   └── patcher.mjs               # 纯原生零依赖 ASAR 安全备份安装/还原器
 ├── package.json
 ├── LICENSE
 └── README.md
